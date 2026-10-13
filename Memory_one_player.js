@@ -147,7 +147,8 @@ function on_card_click(card_number){
         if(localStorage.getItem("low_score")==null){localStorage.setItem("low_score", seconds);display.style.color = "#808080";}else if(localStorage.getItem("low_score")>seconds){localStorage.setItem("low_score", seconds);display.style.color = "#00ff00";}else if(localStorage.getItem("low_score")<seconds){display.style.color = "#ff0000"}else{display.style.color = "#ffff00"};
         current_score=seconds;
         display.style.fontSize = `${screen.availHeight}px`;
-        display.requestFullscreen()
+        display.requestFullscreen();
+        document.addEventListener("click", function(){window.location.reload()})
         setInterval(function(){
           const display = document.getElementById('timer');
           display.textContent=current_score;
