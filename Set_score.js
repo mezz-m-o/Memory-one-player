@@ -11,7 +11,18 @@ if(localStorage.getItem("passwordAttempts")>=5){
     pass.style.display = "none";     
     label.style.color = "#ff0000";
     label.style.fontSize = `100px`;
+    label.style.userSelect = "none";
     label.textContent = "locked out";
+    label.addEventListener("dblclick", function(){
+        setTimeout(function(){
+            console.log("good")
+            localStorage.removeItem("passwordAttempts");
+            setTimeout(function(){
+                localStorage.setItem("passwordAttempts", 5)
+                console.log("timeout")
+            }, 3000);
+        }, 30000);
+    })
 }else{submitButton.addEventListener("click", enterPass);};
 
 function enterPass(){
@@ -31,7 +42,7 @@ function enterPass(){
     }else{
         localStorage.setItem("passwordAttempts", parseInt(localStorage.getItem("passwordAttempts"))+1);
         label.style.color = "#ff0000";
-        label.textContent = `incorrect ${localStorage.getItem("passwordAttempts")}`;
+        label.textContent = "incorrect";
         if(localStorage.getItem("passwordAttempts")>=5){window.location.reload()};
     };
 }
