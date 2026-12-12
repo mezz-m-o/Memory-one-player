@@ -34,8 +34,12 @@
 @media (max-width: 580px) {.cards{width: 50px;}}
 #p1{color: #0000ff;}
 #start_button{
-  background-color: #0000ff;
+  background: linear-gradient(0deg, #00ff00, #aaffaa);
+  color: #00aa00;
   font-size: 50px;
+}
+#start_button:hover{
+  background: linear-gradient(180deg, #00ff00, #aaffaa);
 }
 #timer{
   font-family: oliv2;
